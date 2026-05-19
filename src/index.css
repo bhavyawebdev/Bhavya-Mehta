@@ -1,0 +1,58 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=clash-display@200,300,400,500,600,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #070B14;
+  --color-brand-midnight: #0F172A;
+  --color-brand-graphite: #111827;
+  --color-brand-surface: rgba(255, 255, 255, 0.04);
+  
+  --color-brand-cyan: #67E8F9;
+  --color-brand-indigo: #7C83FD;
+  --color-brand-lavender: #A78BFA;
+  --color-brand-plasma: #8BE9FD;
+
+  --font-display: "Clash Display", "Inter", sans-serif;
+  --font-body: "Satoshi", "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-white font-body antialiased selection:bg-brand-cyan/30;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-brand-surface backdrop-blur-xl border border-white/10;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-brand-cyan via-brand-indigo to-brand-lavender;
+    background-size: 200% auto;
+  }
+
+  .animate-gradient-shift {
+    animation: gradient-shift 5s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+/* Custom Hide Scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
